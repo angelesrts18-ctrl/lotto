@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rifa Oficial</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f4f4;
+}
+header{
+    background:#000;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+.hero{
+    text-align:center;
+    padding:20px;
+}
+.hero img{
+    width:90%;
+    max-width:450px;
+    border-radius:10px;
+}
+.container{
+    background:#fff;
+    margin:20px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+input, select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+button{
+    width:100%;
+    padding:15px;
+    background:#25D366;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#1ebe5d;
+}
+.precio{
+    font-weight:bold;
+    text-align:center;
+    margin-top:10px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    background:#000;
+    color:#fff;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎟️ Rifa Oficial</h1>
+<p>Participa y gana premios increíbles</p>
+</header>
+
+<section class="hero">
+<img src="https://via.placeholder.com/400x300" alt="Premio">
+<h2>Husqvarna 701</h2>
+<p>Valor del boleto: $10 USD</p>
+</section>
+
+<div class="container">
+<h3>Selecciona tus boletos</h3>
+
+<input type="number" id="boletos" placeholder="Cantidad de boletos" min="1">
+
+<div class="precio" id="total">Total: $0</div>
+
+<h3>Datos personales</h3>
+
+<input type="text" id="nombre" placeholder="Nombre completo">
+<input type="tel" id="telefono" placeholder="Teléfono">
+<input type="email" id="email" placeholder="Correo electrónico">
+
+<button onclick="enviarWhatsApp()">Enviar Participación por WhatsApp</button>
+</div>
+
+<footer>
+© 2026 Sorteos Online
+</footer>
+
+<script>
+const precioBoleto = 10;
+
+document.getElementById("boletos").addEventListener("input", function(){
+    const cantidad = this.value;
+    const total = cantidad * precioBoleto;
+    document.getElementById("total").innerText = "Total: $" + total;
+});
+
+function enviarWhatsApp(){
+    const nombre = document.getElementById("nombre").value;
+    const telefono = document.getElementById("telefono").value;
+    const email = document.getElementById("email").value;
+    const boletos = document.getElementById("boletos").value;
+    const total = boletos * precioBoleto;
+
+    if(!nombre || !telefono || !email || !boletos){
+        alert("Por favor completa todos los campos");
+        return;
+    }
+
+    const mensaje = `Hola, quiero participar en la rifa.%0A
+Nombre: ${nombre}%0A
+Teléfono: ${telefono}%0A
+Email: ${email}%0A
+Boletos: ${boletos}%0A
+Total a pagar: $${total}`;
+
+    const numero = "1234567890"; // 👈 PON TU NUMERO AQUI CON CODIGO DE PAIS
+    window.open(`https://wa.me/${numero}?text=${mensaje}`, "_blank");
+}
+</script>
+
+</body>
+</html>
